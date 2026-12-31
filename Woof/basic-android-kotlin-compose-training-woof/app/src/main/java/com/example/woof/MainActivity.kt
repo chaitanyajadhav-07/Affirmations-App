@@ -65,6 +65,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 
 
 class MainActivity : ComponentActivity() {
@@ -147,7 +150,15 @@ fun DogItem(
     Card(
         modifier = modifier
     ) {
-        Column {
+        Column(
+            modifier = Modifier
+                .animateContentSize(
+                    animationSpec = spring(
+                        dampingRatio = Spring.DampingRatioNoBouncy,
+                        stiffness = Spring.StiffnessMedium
+                    )
+                )
+        ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
